@@ -1,1 +1,6 @@
-
+:root { --bg:#fff; --fg:#1a1a1a; --card:#f3f4f6; --acc:#4f46e5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111; --fg:#eee; --card:#1f2937; --acc:#818cf8; }
+}
+body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:16px; }
+h1 { font-size:1.3rem; margin:0 0 12px; }
