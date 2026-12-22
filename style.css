@@ -4,3 +4,7 @@
 }
 body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:16px; }
 h1 { font-size:1.3rem; margin:0 0 12px; }
+.wrap { max-width:720px; margin:auto; }
+.stage { position:relative; width:100%; background:#000; border-radius:12px; overflow:hidden; }
+video, img, canvas { display:block; width:100%; }
+canvas { position:absolute; inset:0; height:100%; }
