@@ -51,3 +51,10 @@ function show(results, w, h) {
     $("top").textContent = "Няма открито лице";
   }
 }
+
+async function loop() {
+  if (!running) return;
+  const res = await faceapi.detectAllFaces(video, opts()).withFaceExpressions();
+  show(res, video.videoWidth, video.videoHeight);
+  requestAnimationFrame(loop);
+}
