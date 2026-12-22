@@ -58,3 +58,25 @@ async function loop() {
   show(res, video.videoWidth, video.videoHeight);
   requestAnimationFrame(loop);
 }
+
+$("camBtn").onclick = async () => {
+  if (!ready) return;
+  if (running) {
+    running = false;
+    video.srcObject.getTracks().forEach(t => t.stop());
+    video.hidden = true;
+    $("camBtn").textContent = "Старт на камерата";
+    return;
+  }
+  try {
+    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    img.hidden = true; video.hidden = false;
+    await video.play();
+    running = true;
+    $("camBtn").textContent = "Стоп";
+    $("status").textContent = "Анализ в реално време…";
+    loop();
+  } catch (e) {
+    $("status").textContent = "Няма достъп до камерата.";
+  }
+};
