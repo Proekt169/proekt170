@@ -80,3 +80,17 @@ $("camBtn").onclick = async () => {
     $("status").textContent = "Няма достъп до камерата.";
   }
 };
+
+$("file").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f || !ready) return;
+  running = false;
+  if (video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
+  video.hidden = true;
+  img.src = URL.createObjectURL(f);
+  img.hidden = false;
+  await img.decode();
+  const res = await faceapi.detectAllFaces(img, opts()).withFaceExpressions();
+  show(res, img.naturalWidth, img.naturalHeight);
+  $("status").textContent = `Открити лица: ${res.length}`;
+};
