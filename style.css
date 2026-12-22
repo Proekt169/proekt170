@@ -8,3 +8,7 @@ h1 { font-size:1.3rem; margin:0 0 12px; }
 .stage { position:relative; width:100%; background:#000; border-radius:12px; overflow:hidden; }
 video, img, canvas { display:block; width:100%; }
 canvas { position:absolute; inset:0; height:100%; }
+.row { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+button, label.btn { background:var(--acc); color:#fff; border:0; padding:10px 16px; border-radius:8px; font-size:1rem; cursor:pointer; }
+input[type=file] { display:none; }
+#status { margin:8px 0; opacity:.8; }
